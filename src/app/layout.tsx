@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource/vt323";
+import "@fontsource/fira-code";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "RadioFlow - The Future of Internet Radio",
@@ -17,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.className} bg-black text-white antialiased`}>
+      <body className="bg-jules-bg text-jules-text antialiased font-mono">
         <Navbar />
         <main className="min-h-screen pt-20">
           {children}

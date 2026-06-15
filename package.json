@@ -11,7 +11,6 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
-    "gsap": "^3.15.0",
     "lucide-react": "^1.18.0",
     "next": "16.2.9",
     "react": "19.2.4",
@@ -19,6 +18,8 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@fontsource/fira-code": "^5.2.7",
+    "@fontsource/vt323": "^5.2.7",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

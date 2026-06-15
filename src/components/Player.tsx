@@ -16,11 +16,11 @@ export function Player() {
       transition={{ type: "spring", stiffness: 300, damping: 30, delay: 1 }}
       className="fixed bottom-4 left-4 right-4 md:left-1/2 md:-translate-x-1/2 md:w-[600px] z-50"
     >
-      <div className="flex items-center justify-between p-4 backdrop-blur-xl bg-black/80 border border-white/10 rounded-2xl shadow-2xl">
+      <div className="flex items-center justify-between p-4 bg-jules-card border-2 border-jules-border shadow-[8px_8px_0_0_var(--color-jules-border)] rounded-sm">
         <div className="flex items-center space-x-4">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="flex items-center justify-center w-12 h-12 bg-white text-black rounded-full hover:scale-105 transition-transform"
+            className="flex items-center justify-center w-12 h-12 bg-jules-pink text-jules-bg rounded-sm hover:bg-jules-bg hover:text-jules-pink border-2 border-transparent hover:border-jules-pink transition-all"
           >
             {isPlaying ? (
               <Pause className="w-5 h-5 fill-current" />
@@ -30,14 +30,14 @@ export function Player() {
           </button>
 
           <div className="flex flex-col">
-            <span className="text-xs font-semibold text-red-500 uppercase flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+            <span className="text-xs font-bold text-jules-yellow uppercase flex items-center gap-1 font-pixel tracking-wider">
+              <span className="w-2 h-2 bg-jules-yellow animate-pulse" />
               Live
             </span>
-            <span className="font-medium text-white truncate max-w-[150px] md:max-w-[200px]">
-              Midnight Synthwave
+            <span className="font-bold text-jules-text truncate max-w-[150px] md:max-w-[200px]">
+              Midnight.ts
             </span>
-            <span className="text-xs text-gray-400">DJ Kael</span>
+            <span className="text-xs text-jules-text-muted">{"// DJ Kael"}</span>
           </div>
         </div>
 
@@ -47,14 +47,14 @@ export function Player() {
             {[...Array(8)].map((_, i) => (
               <motion.div
                 key={i}
-                className="w-1 bg-white/50 rounded-t-sm"
+                className={`w-2 ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
                 animate={{
                   height: ["20%", "100%", "40%", "80%", "30%", "20%"],
                 }}
                 transition={{
                   duration: 1 + i * 0.1,
                   repeat: Infinity,
-                  ease: "easeInOut",
+                  ease: "linear",
                 }}
               />
             ))}
@@ -63,18 +63,18 @@ export function Player() {
 
         <div className="flex items-center space-x-4">
           <div className="hidden md:flex items-center space-x-2 group">
-            <button onClick={() => setIsMuted(!isMuted)} className="text-gray-400 hover:text-white transition-colors">
+            <button onClick={() => setIsMuted(!isMuted)} className="text-jules-text-muted hover:text-jules-cyan transition-colors">
               {isMuted || volume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
             </button>
-            <div className="w-20 h-1.5 bg-gray-800 rounded-full overflow-hidden cursor-pointer">
+            <div className="w-20 h-2 bg-jules-bg border border-jules-border cursor-pointer">
               <div
-                className="h-full bg-white transition-all group-hover:bg-gray-200"
+                className="h-full bg-jules-cyan transition-all"
                 style={{ width: isMuted ? "0%" : `${volume}%` }}
               />
             </div>
           </div>
 
-          <button className="text-gray-400 hover:text-white transition-colors">
+          <button className="text-jules-text-muted hover:text-jules-pink transition-colors">
             <Maximize2 className="w-5 h-5" />
           </button>
         </div>

@@ -27,24 +27,42 @@
   }
 }
 
+@theme {
+  --color-jules-bg: #1e003a;
+  --color-jules-card: #280a45;
+  --color-jules-border: #4d2e70;
+  --color-jules-cyan: #3df3ff;
+  --color-jules-pink: #ff48b4;
+  --color-jules-yellow: #ffd32c;
+  --color-jules-text: #e6e6e6;
+  --color-jules-text-muted: #a48bb5;
+  --font-mono: "Fira Code", monospace;
+  --font-pixel: "VT323", monospace;
+}
+
 :root {
-  --background: #000000;
-  --foreground: #FFFFFF;
-  --black: #000000;
-  --white: #FFFFFF;
-  --gray-100: #F5F5F5;
-  --gray-200: #E5E5E5;
-  --gray-500: #737373;
-  --gray-800: #262626;
-  --accent-1: rgba(255, 255, 255, 0.08);
-  --accent-2: rgba(255, 255, 255, 0.15);
+  --background: #1e003a;
+  --foreground: #e6e6e6;
+  --jules-bg: #1e003a;
+  --jules-card: #280a45;
+  --jules-border: #4d2e70;
+  --jules-cyan: #3df3ff;
+  --jules-pink: #ff48b4;
+  --jules-yellow: #ffd32c;
+  --jules-text: #e6e6e6;
+  --jules-text-muted: #a48bb5;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mono);
   overflow-x: hidden;
+  background-image:
+    linear-gradient(var(--jules-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--jules-border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
 }
 
 @layer utilities {
