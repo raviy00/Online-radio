@@ -47,9 +47,14 @@ export function Player() {
             {[...Array(8)].map((_, i) => (
               <motion.div
                 key={i}
-                className={`w-2 ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
+                // ⚡ Bolt Optimization: Added origin-bottom so scaleY scales up from the bottom
+                // instead of the center.
+                className={`w-2 h-full origin-bottom ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
+                // ⚡ Bolt Optimization: Replaced layout-thrashing 'height' animation
+                // with GPU-accelerated 'scaleY'. 'height' causes expensive reflows on the main
+                // thread every frame. 'scaleY' moves the work to the compositor thread.
                 animate={{
-                  height: ["20%", "100%", "40%", "80%", "30%", "20%"],
+                  scaleY: [0.2, 1, 0.4, 0.8, 0.3, 0.2],
                 }}
                 transition={{
                   duration: 1 + i * 0.1,
