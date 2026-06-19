@@ -45,11 +45,12 @@ export function Player() {
         {isPlaying && (
           <div className="hidden md:flex items-end h-6 space-x-1 mx-4">
             {[...Array(8)].map((_, i) => (
+              /* ⚡ Bolt: Using scaleY with origin-bottom instead of height to prevent layout thrashing and offload animation to the GPU */
               <motion.div
                 key={i}
-                className={`w-2 ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
+                className={`w-2 h-full origin-bottom ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
                 animate={{
-                  height: ["20%", "100%", "40%", "80%", "30%", "20%"],
+                  scaleY: [0.2, 1, 0.4, 0.8, 0.3, 0.2],
                 }}
                 transition={{
                   duration: 1 + i * 0.1,
