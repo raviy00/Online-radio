@@ -1,0 +1,3 @@
+## 2024-05-17 - Framer Motion Layout Thrashing
+**Learning:** Animating layout properties like `height` in Framer Motion causes main-thread layout thrashing, hurting the 60fps performance target, especially with repeated, infinite animations like an audio visualizer.
+**Action:** Always animate `transform` properties instead. Use `scaleY` and combine it with CSS utility classes like `origin-bottom` and `h-full` to offload the animation to the GPU.
