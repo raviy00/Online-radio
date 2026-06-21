@@ -1,0 +1,3 @@
+## 2024-06-21 - [Framer Motion Visualizer Performance]
+**Learning:** Animating `height` or `width` with Framer Motion causes main-thread layout thrashing, which can cause 60fps animations to drop frames, especially when rendering multiple elements like visualizer bars.
+**Action:** Always animate `transform` properties like `scaleY` combined with `origin-bottom` and `h-full` instead of `height` to offload the work to the GPU and maintain strict 60fps performance without visual differences.
