@@ -44,22 +44,28 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
             <div className="grid grid-cols-2 gap-4">
               <input
                 type="text"
                 placeholder="Name"
+                maxLength={100}
+                required
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
               />
               <input
                 type="email"
                 placeholder="Email"
+                maxLength={100}
+                required
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
               />
             </div>
             <textarea
               placeholder="Message"
               rows={4}
+              maxLength={1000}
+              required
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors resize-none"
             />
             <button className="w-full bg-white text-black font-bold rounded-xl py-3 hover:bg-gray-200 transition-colors">
