@@ -1,0 +1,3 @@
+## 2024-05-18 - Optimize Framer Motion layout animation to CSS transform
+**Learning:** Animating layout properties like `height` triggers main-thread layout thrashing, which leads to jank and CPU bound performance for 60fps animations in Framer Motion.
+**Action:** When animating continuous layout transformations (such as size/height/width), always use hardware-accelerated transforms like `scaleY` and adjust the transform origin using CSS classes (e.g. `origin-bottom`) to maintain 60fps instead.
