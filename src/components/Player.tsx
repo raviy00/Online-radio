@@ -47,9 +47,11 @@ export function Player() {
             {[...Array(8)].map((_, i) => (
               <motion.div
                 key={i}
-                className={`w-2 ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
+                className={`w-2 origin-bottom h-full ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
+                // ⚡ Bolt Optimization: Using scaleY instead of height to offload animation to the GPU
+                // This prevents main-thread layout thrashing and ensures a smooth 60fps
                 animate={{
-                  height: ["20%", "100%", "40%", "80%", "30%", "20%"],
+                  scaleY: [0.2, 1, 0.4, 0.8, 0.3, 0.2],
                 }}
                 transition={{
                   duration: 1 + i * 0.1,
