@@ -47,9 +47,10 @@ export function Player() {
             {[...Array(8)].map((_, i) => (
               <motion.div
                 key={i}
-                className={`w-2 ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
+                // ⚡ Bolt: Animate scaleY instead of height to prevent layout thrashing and offload work to the GPU
+                className={`w-2 h-full origin-bottom ${i % 2 === 0 ? 'bg-jules-cyan' : 'bg-jules-pink'}`}
                 animate={{
-                  height: ["20%", "100%", "40%", "80%", "30%", "20%"],
+                  scaleY: [0.2, 1, 0.4, 0.8, 0.3, 0.2],
                 }}
                 transition={{
                   duration: 1 + i * 0.1,
